@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="description" content="A progressive typing tutor with 620 lessons. Build muscle memory step by step." />
+    <meta name="theme-color" content="#0b0b0d" />
+
+    <title>Typing Tutorial</title>
+
+    <link rel="stylesheet" href="/src/styles/tokens.css" />
+    <link rel="stylesheet" href="/src/styles/reset.css" />
+    <link rel="stylesheet" href="/src/styles/base.css" />
+    <link rel="stylesheet" href="/src/styles/layout.css" />
+    <link rel="stylesheet" href="/src/styles/header.css" />
+    <link rel="stylesheet" href="/src/styles/typing.css" />
+    <link rel="stylesheet" href="/src/styles/keyboard.css" />
+    <link rel="stylesheet" href="/src/styles/stats.css" />
+    <link rel="stylesheet" href="/src/styles/lessons.css" />
+    <link rel="stylesheet" href="/src/styles/settings.css" />
+    <link rel="stylesheet" href="/src/styles/test.css" />
+    <link rel="stylesheet" href="/src/styles/animations.css" />
+
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0b0d'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-size='18' fill='%23f5f5f5' font-weight='500'%3E_%3C/text%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <div id="app" class="app">
+      <header class="header" data-component="header">
+        <div class="header__brand">
+          <span class="header__mark" aria-hidden="true">_</span>
+          <span class="header__title" data-i18n="app.title">Typing Tutorial</span>
+        </div>
+
+        <nav class="header__nav" aria-label="Primary">
+          <button class="btn btn--ghost" data-action="open-lessons" aria-haspopup="dialog">
+            <span data-i18n="nav.lessons">Lessons</span>
+          </button>
+          <button class="btn btn--ghost" data-action="open-test-setup" aria-haspopup="dialog">
+            <span data-i18n="nav.test">Test</span>
+          </button>
+          <button
+            class="btn btn--ghost"
+            data-action="toggle-sound"
+            aria-pressed="true"
+            data-i18n-title="nav.toggleSound"
+          >
+            <span class="icon" data-icon="sound-on" aria-hidden="true"></span>
+            <span class="visually-hidden" data-i18n="nav.toggleSound">Toggle sound</span>
+          </button>
+          <button class="btn btn--ghost" data-action="toggle-theme" data-i18n-title="nav.toggleTheme">
+            <span class="icon" data-icon="theme" aria-hidden="true"></span>
+            <span class="visually-hidden" data-i18n="nav.toggleTheme">Toggle theme</span>
+          </button>
+          <button
+            class="btn btn--ghost"
+            data-action="open-settings"
+            aria-haspopup="dialog"
+            data-i18n-title="nav.settings"
+          >
+            <span class="icon" data-icon="settings" aria-hidden="true"></span>
+            <span class="visually-hidden" data-i18n="nav.settings">Settings</span>
+          </button>
+          <input
+            type="file"
+            accept="application/json,.json"
+            data-component="import-file-input"
+            class="visually-hidden"
+            aria-hidden="true"
+            tabindex="-1"
+          />
+          <select class="select" data-action="set-locale" data-i18n-aria-label="nav.language">
+            <option value="en">EN</option>
+            <option value="es">ES</option>
+          </select>
+        </nav>
+      </header>
+
+      <main class="main">
+        <section class="lesson-meta" data-component="lesson-meta">
+          <div class="lesson-meta__row">
+            <span class="lesson-meta__index" data-bind="lesson.index">Lesson 1 / 600</span>
+            <span class="lesson-meta__title" data-bind="lesson.title">Home Row · F J</span>
+          </div>
+          <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress__bar" data-bind="progress.bar"></div>
+          </div>
+        </section>
+
+        <section class="test-status" data-component="test-status" hidden>
+          <div class="test-status__row">
+            <span class="test-status__timer" data-bind="test.timer">0:00</span>
+            <span class="test-status__count" data-bind="test.count">Texts: 0</span>
+            <button class="btn btn--ghost test-status__stop" data-action="stop-test">
+              <span data-i18n="test.status.stop">Stop</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="typing" data-component="typing" tabindex="0" aria-live="polite">
+          <div class="typing__viewport">
+            <div class="typing__text" data-bind="typing.text" aria-hidden="false"></div>
+          </div>
+          <div class="typing__hint" data-bind="typing.hint" data-i18n="typing.hint">
+            Start typing to begin
+          </div>
+        </section>
+
+        <section class="stats" data-component="stats" aria-label="Statistics">
+          <div class="stat">
+            <span class="stat__label" data-i18n="stats.wpm">WPM</span>
+            <span class="stat__value" data-bind="stats.wpm">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat__label" data-i18n="stats.accuracy">Accuracy</span>
+            <span class="stat__value" data-bind="stats.accuracy">100%</span>
+          </div>
+          <div class="stat">
+            <span class="stat__label" data-i18n="stats.time">Time</span>
+            <span class="stat__value" data-bind="stats.time">0:00</span>
+          </div>
+          <div class="stat">
+            <span class="stat__label" data-i18n="stats.errors">Errors</span>
+            <span class="stat__value" data-bind="stats.errors">0</span>
+          </div>
+        </section>
+
+        <section class="keyboard" data-component="keyboard" aria-hidden="true"></section>
+      </main>
+
+      <dialog class="modal" data-component="lessons-modal" aria-labelledby="lessons-title">
+        <header class="modal__header">
+          <h2 id="lessons-title" class="modal__title" data-i18n="lessons.title">Curriculum</h2>
+          <button class="btn btn--ghost" data-action="close-lessons" data-i18n-aria-label="common.close">
+            <span aria-hidden="true">×</span>
+          </button>
+        </header>
+        <div class="modal__body" data-bind="lessons.list"></div>
+      </dialog>
+
+      <dialog class="modal" data-component="test-setup-modal" aria-labelledby="test-setup-title">
+        <header class="modal__header">
+          <h2 id="test-setup-title" class="modal__title" data-i18n="test.setup.title">Typing test</h2>
+          <button class="btn btn--ghost" data-action="close-test-setup" data-i18n-aria-label="common.close">
+            <span aria-hidden="true">×</span>
+          </button>
+        </header>
+        <div class="modal__body">
+          <div class="test-setup">
+            <p class="test-setup__hint" data-i18n="test.setup.hint">Pick a duration. Texts continue until time is up.</p>
+            <div class="test-setup__durations" data-bind="test.setup.durations"></div>
+          </div>
+        </div>
+      </dialog>
+
+      <dialog class="modal" data-component="settings-modal" aria-labelledby="settings-title">
+        <header class="modal__header">
+          <h2 id="settings-title" class="modal__title" data-i18n="settings.title">Settings</h2>
+          <button class="btn btn--ghost" data-action="close-settings" data-i18n-aria-label="common.close">
+            <span aria-hidden="true">×</span>
+          </button>
+        </header>
+        <div class="modal__body">
+          <div class="settings">
+            <section class="settings__section">
+              <h3 class="settings__section-title" data-i18n="settings.sound.title">Sound</h3>
+              <div class="settings__row">
+                <label class="settings__label" for="settings-sound-profile" data-i18n="settings.sound.profile.label">Click sound</label>
+                <select
+                  id="settings-sound-profile"
+                  class="select settings__select"
+                  data-bind="settings.profile"
+                ></select>
+              </div>
+              <div class="settings__row">
+                <label class="settings__label" for="settings-sound-volume" data-i18n="settings.sound.volume">Volume</label>
+                <div class="settings__control">
+                  <input
+                    id="settings-sound-volume"
+                    type="range"
+                    class="settings__slider"
+                    data-bind="settings.volume"
+                  />
+                  <span class="settings__value" data-bind="settings.volumeValue">85%</span>
+                </div>
+              </div>
+              <p class="settings__credits">
+                <span data-i18n="settings.sound.credits.prefix">Switch sounds: </span><a class="settings__credits-link" href="https://github.com/tplai/kbsim" target="_blank" rel="noopener noreferrer" data-i18n="settings.sound.credits.source">kbsim by Thomas Lai</a><span data-i18n="settings.sound.credits.license"> · MIT</span>
+              </p>
+            </section>
+
+            <section class="settings__section">
+              <h3 class="settings__section-title" data-i18n="settings.keyboard.title">Keyboard</h3>
+              <div class="settings__row">
+                <label class="settings__label" for="settings-keyboard-layout" data-i18n="settings.keyboard.layout.label">Layout</label>
+                <select
+                  id="settings-keyboard-layout"
+                  class="select settings__select"
+                  data-bind="settings.layout"
+                ></select>
+              </div>
+              <p class="settings__hint" data-i18n="settings.keyboard.layout.hint">Pick the layout that matches your physical keyboard. Lessons regenerate with that layout's keys.</p>
+            </section>
+
+            <section class="settings__section">
+              <h3 class="settings__section-title" data-i18n="settings.progress.title">Progress</h3>
+              <div class="settings__progress">
+                <div class="settings__progress-summary">
+                  <span class="settings__progress-count" data-bind="settings.progress.count">0 / 0</span>
+                  <span class="settings__progress-percent" data-bind="settings.progress.percent">0%</span>
+                </div>
+                <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+                  <div class="progress__bar" data-bind="settings.progress.bar"></div>
+                </div>
+                <p class="settings__progress-hint" data-i18n="settings.progress.hint">Export your progress to back it up or move to another device.</p>
+              </div>
+              <div class="settings__actions">
+                <button class="btn btn--ghost" data-action="export-progress">
+                  <span class="icon" data-icon="download" aria-hidden="true"></span>
+                  <span data-i18n="settings.progress.export">Export progress</span>
+                </button>
+                <button class="btn btn--ghost" data-action="import-progress">
+                  <span class="icon" data-icon="upload" aria-hidden="true"></span>
+                  <span data-i18n="settings.progress.import">Import progress</span>
+                </button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </dialog>
+
+      <div class="completion" data-component="completion" aria-hidden="true">
+        <div class="completion__panel">
+          <h2 class="completion__title" data-i18n="completion.title">Lesson complete</h2>
+          <p class="completion__target" data-bind="completion.target"></p>
+          <div class="completion__stats">
+            <div class="stat stat--lg">
+              <span class="stat__label" data-i18n="stats.wpm">WPM</span>
+              <span class="stat__value" data-bind="completion.wpm">0</span>
+            </div>
+            <div class="stat stat--lg">
+              <span class="stat__label" data-i18n="stats.accuracy">Accuracy</span>
+              <span class="stat__value" data-bind="completion.accuracy">0%</span>
+            </div>
+            <div class="stat stat--lg">
+              <span class="stat__label" data-i18n="stats.time">Time</span>
+              <span class="stat__value" data-bind="completion.time">0:00</span>
+            </div>
+          </div>
+          <div class="completion__actions">
+            <button class="btn btn--ghost" data-action="retry-lesson">
+              <span data-i18n="completion.retry">Retry</span>
+              <kbd class="kbd">R</kbd>
+            </button>
+            <button class="btn btn--primary" data-action="next-lesson">
+              <span data-i18n="completion.next">Next lesson</span>
+              <kbd class="kbd kbd--inverse">↵</kbd>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="completion" data-component="test-results" aria-hidden="true">
+        <div class="completion__panel">
+          <h2 class="completion__title" data-i18n="test.results.title">Test complete</h2>
+          <div class="completion__stats completion__stats--four">
+            <div class="stat stat--lg">
+              <span class="stat__label" data-i18n="stats.wpm">WPM</span>
+              <span class="stat__value" data-bind="test.results.wpm">0</span>
+            </div>
+            <div class="stat stat--lg">
+              <span class="stat__label" data-i18n="stats.accuracy">Accuracy</span>
+              <span class="stat__value" data-bind="test.results.accuracy">0%</span>
+            </div>
+            <div class="stat stat--lg">
+              <span class="stat__label" data-i18n="stats.time">Time</span>
+              <span class="stat__value" data-bind="test.results.time">0:00</span>
+            </div>
+            <div class="stat stat--lg">
+              <span class="stat__label" data-i18n="test.results.texts">Texts</span>
+              <span class="stat__value" data-bind="test.results.texts">0</span>
+            </div>
+          </div>
+          <div class="completion__actions">
+            <button class="btn btn--ghost" data-action="restart-test">
+              <span data-i18n="test.results.restart">Restart</span>
+              <kbd class="kbd">R</kbd>
+            </button>
+            <button class="btn btn--primary" data-action="dismiss-test-results">
+              <span data-i18n="test.results.done">Done</span>
+              <kbd class="kbd kbd--inverse">↵</kbd>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

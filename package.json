@@ -1,0 +1,11 @@
+{
+  "name": "typing-tutorial",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A progressive typing tutor with 620 lessons.",
+  "scripts": {
+    "dev": "npx serve . -l 3000",
+    "start": "npx serve . -l 3000"
+  }
+}

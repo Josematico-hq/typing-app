@@ -1,0 +1,61 @@
+.keyboard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: center;
+  user-select: none;
+  -webkit-user-select: none;
+  padding: var(--space-4) 0 0;
+  opacity: 0.92;
+}
+
+.keyboard__row {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.key {
+  --size: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--size);
+  height: var(--size);
+  padding: 0 var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--key-fg);
+  background: var(--key-bg);
+  border: 1px solid var(--key-border);
+  border-radius: var(--radius-sm);
+  transition: transform 90ms var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+  text-transform: lowercase;
+}
+
+.key--space {
+  --size: 280px;
+}
+
+.key--target {
+  background: var(--key-bg-target);
+  border-color: var(--key-border-target);
+  color: var(--fg);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--key-border-target) 16%, transparent);
+}
+
+.key--pressed {
+  transform: translateY(2px) scale(0.97);
+  background: var(--key-bg-active);
+  color: var(--key-fg-active);
+  border-color: var(--key-bg-active);
+}
+
+@media (max-width: 720px) {
+  .keyboard {
+    display: none;
+  }
+}
